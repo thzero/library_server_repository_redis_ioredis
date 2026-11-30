@@ -50,6 +50,17 @@ describe('_initializeClientConnection', () => {
 		}
 	});
 
+	it('keeps tls on a host and port block', async () => {
+		const client = await repository._initializeClientConnection('cid',
+			{ host: '127.0.0.1', port: 6399, tls: { servername: 'redis.example' } }, 'redis');
+		try {
+			assert.deepEqual(client.options.tls, { servername: 'redis.example' });
+		}
+		finally {
+			close(client);
+		}
+	});
+
 	it('passes a connection string straight through when there is no port', async () => {
 		const client = await repository._initializeClientConnection('cid', 'redis://127.0.0.1:6399', 'redis');
 		try {

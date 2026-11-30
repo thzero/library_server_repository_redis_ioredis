@@ -41,7 +41,7 @@ Two connection shapes are supported, chosen by whether `connectionInfo.port` is 
 
 | `connectionInfo` | Built as |
 |---|---|
-| has a `port` | `new Redis({ ...options, port, host, username, password, db })` |
+| has a `port` | `new Redis({ ...options, port, host, username, password, db, tls })`, where `tls` is passed only when set |
 | anything else | `new Redis(connectionInfo, options)`, so a connection string or a full ioredis options object passes straight through |
 
 `options` is `{ enableReadyCheck: false }` plus whatever `_clientOptions(correlationId, clientName, config)` returns (nothing by default). Some managed Redis providers do not permit the `INFO` command that the ready check issues. Override `_clientOptions` to set ioredis options per client name, since each name is a connection of its own:
