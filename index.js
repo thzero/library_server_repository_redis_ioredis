@@ -35,7 +35,8 @@ class IoredisRedisRepository extends RedisRepository {
 				host: connectionInfo.host, // Redis host
 				username: connectionInfo.username, // needs Redis >= 6
 				password: connectionInfo.password,
-				db: connectionInfo.db // Defaults to 0
+				db: connectionInfo.db, // Defaults to 0
+				...(connectionInfo.tls ? { tls: connectionInfo.tls } : {})
 			});
 		}
 		else
